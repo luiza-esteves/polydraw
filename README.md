@@ -97,7 +97,7 @@ O projeto aplica o princípio da **separação de responsabilidades**: a baixa l
 
 O roadmap foi reorganizado para que **cada versão corresponda a uma unidade da disciplina de containers**. O backend é o laboratório de DevOps; o cliente gráfico evolui numa trilha paralela, sem bloquear as entregas.
 
-- [ ] **v0.1 — Base que funciona:** CI verde com Maven Wrapper; Compose corrigido (volumes nomeados, healthchecks, `.env`, portas em `127.0.0.1`).
+- [x] **v0.1 — Base que funciona:** CI verde com Maven Wrapper; Compose corrigido (volumes nomeados, healthchecks, `.env`, portas em `127.0.0.1`).
 - [ ] **v0.2 — Um serviço bem conteinerizado:** `project-service` (CRUD com PostgreSQL); Dockerfile multi-stage, usuário não-root, imagem enxuta, Spring Actuator; CI com scan Trivy e publicação no GHCR (tag do commit + SemVer).
 - [ ] **v0.3 — Microsserviços no Compose:** `gateway`, `auth-service` e evento para o RabbitMQ; bancos em rede `internal`; `depends_on` com `condition: service_healthy`.
 - [ ] **v0.4 — Kubernetes local (kind):** Deployments, Services, ConfigMap e Secret; PostgreSQL como StatefulSet com PVC; probes de liveness/readiness via Actuator; requests e limits; Ingress ou Gateway API.
@@ -208,7 +208,7 @@ docker compose down -v   # remove os containers e APAGA os dados (volumes)
 ### 3. Compilar e Testar o Módulo Client
 
 ```bash
-cd client
+cd ../../client
 ./mvnw clean verify
 ```
 
